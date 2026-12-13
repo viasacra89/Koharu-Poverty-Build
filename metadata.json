@@ -1,0 +1,6 @@
+{
+  "name": "Koharu Low-VRAM Patcher",
+  "description": "One-click Ubuntu patcher and diff inspector for koharu-rs/koharu to run Detect, Recognize, and Inpaint before unloading models and running Translate sequentially.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
