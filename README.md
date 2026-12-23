@@ -1,6 +1,6 @@
 # Koharu (Poverty Build)
 
-A low-VRAM sequential execution patcher for [koharu-rs/koharu](https://github.com/koharu-rs/koharu) on Ubuntu (22.04 / 24.04 / 26.04), verified against upstream **v0.121.4** (`2f184b4`).
+A low-VRAM sequential execution patcher for [koharu-rs/koharu](https://github.com/koharu-rs/koharu) on Ubuntu (22.04 / 24.04 / 26.04), verified against upstream **v0.128.0** (`0e26847`).
 
 Upstream Koharu keeps Detect, Recognize, Inpaint, and Translate models loaded in GPU memory simultaneously (~10.6 GB peak VRAM). **Koharu (Poverty Build)** patches `crates/koharu-pipeline` so vision models finish across all pages first, unload from VRAM with a libtorch cache purge, and then run Translate sequentially page-by-page (~6.4 GB peak VRAM)—making local translation viable on 6–8 GB GPUs.
 

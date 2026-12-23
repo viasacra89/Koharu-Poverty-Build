@@ -26,8 +26,8 @@ export const DEFAULT_PATCH_OPTIONS: PatchOptions = {
 };
 
 export const UPSTREAM_REPO_URL = 'https://github.com/koharu-rs/koharu.git';
-export const UPSTREAM_VERSION = '0.121.4';
-export const UPSTREAM_COMMIT = '2f184b43b74c98a6b4302971625a85bff91aecf9';
+export const UPSTREAM_VERSION = '0.128.0';
+export const UPSTREAM_COMMIT = '0e268472c065150f095be83182b1c74c81e021f5';
 
 export interface FilePatch {
   path: string;
@@ -754,7 +754,7 @@ function buildSchedulerPatch(options: PatchOptions): FilePatch {
 ${restBlock}`);
   }
 
-  hunks.push(`@@ -300,${admitOldLen + 4} +${300 + restDelta},${admitNewLen + 4} @@ impl Scheduler {
+  hunks.push(`@@ -301,${admitOldLen + 4} +${301 + restDelta},${admitNewLen + 4} @@ impl Scheduler {
      }
  
 ${oldAdmitBlock}
@@ -941,7 +941,7 @@ function buildTitleBarPatch(): FilePatch {
   const diff = `diff --git a/packages/koharu/components/app/TitleBar.tsx b/packages/koharu/components/app/TitleBar.tsx
 --- a/packages/koharu/components/app/TitleBar.tsx
 +++ b/packages/koharu/components/app/TitleBar.tsx
-@@ -425,6 +425,6 @@ export function TitleBar() {
+@@ -430,6 +430,6 @@ export function TitleBar() {
                )}
              </span>
            ) : (

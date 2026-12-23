@@ -1,7 +1,7 @@
 import { AlertTriangle, CheckCircle2, X } from 'lucide-react';
 import { useCallback, useRef, useState } from 'react';
 import { DiffInspector } from './components/DiffInspector';
-import { Header, type AppTab } from './components/Header';
+import { Header, type AppTab, type LastCheckedMain } from './components/Header';
 import { InstructionsView } from './components/InstructionsView';
 import { LogUploader } from './components/LogUploader';
 import { PatcherWorkbench } from './components/PatcherWorkbench';
@@ -10,10 +10,43 @@ import {
   DEFAULT_PATCH_OPTIONS,
   generateUbuntuScript,
   generateUnifiedPatch,
+  UPSTREAM_COMMIT,
+  UPSTREAM_VERSION,
   type PatchOptions,
   type UpstreamCheckReport,
 } from './lib/patchGenerator';
 import { checkLatestKoharuClient } from './lib/upstreamClientCheck';
+
+const LAST_CHECKED_STORAGE_KEY = 'koharu-patcher:last-checked-main';
+
+function loadInitialLastChecked(): LastCheckedMain {
+  const baseline: LastCheckedMain = {
+    version: UPSTREAM_VERSION,
+    commit: UPSTREAM_COMMIT,
+    compatible: true,
+  };
+  try {
+    const raw = window.localStorage.getItem(LAST_CHECKED_STORAGE_KEY);
+    if (!raw) return baseline;
+    const parsed = JSON.parse(raw) as Partial<LastCheckedMain> & { baselineCommit?: string };
+    if (
+      parsed.baselineCommit === UPSTREAM_COMMIT &&
+      typeof parsed.version === 'string' &&
+      typeof parsed.commit === 'string' &&
+      typeof parsed.compatible === 'boolean'
+    ) {
+      return {
+        version: parsed.version,
+        commit: parsed.commit,
+        compatible: parsed.compatible,
+        checkedAt: typeof parsed.checkedAt === 'string' ? parsed.checkedAt : undefined,
+      };
+    }
+  } catch {
+    // Ignore storage errors
+  }
+  return baseline;
+}
 
 function triggerDownload(filename: string, content: string, mimeType: string) {
   const blob = new Blob([content], { type: mimeType });
@@ -35,6 +68,7 @@ export default function App() {
 
   const [checkingUpstream, setCheckingUpstream] = useState(false);
   const checkingUpstreamRef = useRef(false);
+  const [lastChecked, setLastChecked] = useState<LastCheckedMain>(loadInitialLastChecked);
   const [upstreamReport, setUpstreamReport] = useState<UpstreamCheckReport | null>(null);
   const [upstreamError, setUpstreamError] = useState<string | null>(null);
 
@@ -68,6 +102,21 @@ export default function App() {
     try {
       const report = await checkLatestKoharuClient(optionsRef.current);
       setUpstreamReport(report);
+      const nextChecked: LastCheckedMain = {
+        version: report.latestVersion,
+        commit: report.latestCommit,
+        compatible: report.compatible,
+        checkedAt: report.checkedAt,
+      };
+      setLastChecked(nextChecked);
+      try {
+        window.localStorage.setItem(
+          LAST_CHECKED_STORAGE_KEY,
+          JSON.stringify({ ...nextChecked, baselineCommit: UPSTREAM_COMMIT }),
+        );
+      } catch {
+        // Ignore storage errors
+      }
     } catch (err) {
       setUpstreamReport(null);
       setUpstreamError(
@@ -87,6 +136,7 @@ export default function App() {
         onDownloadScript={handleDownloadScript}
         onCheckUpstream={handleCheckUpstream}
         checkingUpstream={checkingUpstream}
+        lastChecked={lastChecked}
       />
 
       {(upstreamReport || upstreamError) && (

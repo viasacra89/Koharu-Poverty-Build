@@ -3,7 +3,7 @@ set -Eeuo pipefail
 
 # Koharu Low-VRAM Sequential Pipeline Patcher for Ubuntu
 # Mode: Two-Phase Sequential (Detect+Recognize+Inpaint -> Unload -> Translate)
-# Target upstream commit: 2f184b43b74c98a6b4302971625a85bff91aecf9
+# Target upstream commit: 0e268472c065150f095be83182b1c74c81e021f5
 
 TEMP_BUILD_DIR="/tmp/koharu-patcher-build-${USER:-$(id -u)}"
 rm -rf "$TEMP_BUILD_DIR"
@@ -669,7 +669,7 @@ diff --git a/crates/koharu-pipeline/src/scheduler/mod.rs b/crates/koharu-pipelin
 +            }
          }
      }
-@@ -300,44 +305,82 @@ impl Scheduler {
+@@ -301,44 +306,82 @@ impl Scheduler {
      }
  
 -    fn admit(&mut self) {
@@ -807,7 +807,7 @@ diff --git a/packages/koharu/components/app/StartupView.tsx b/packages/koharu/co
 diff --git a/packages/koharu/components/app/TitleBar.tsx b/packages/koharu/components/app/TitleBar.tsx
 --- a/packages/koharu/components/app/TitleBar.tsx
 +++ b/packages/koharu/components/app/TitleBar.tsx
-@@ -425,6 +425,6 @@ export function TitleBar() {
+@@ -430,6 +430,6 @@ export function TitleBar() {
                )}
              </span>
            ) : (

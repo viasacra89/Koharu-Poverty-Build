@@ -218,7 +218,7 @@ diff --git a/crates/koharu-pipeline/src/scheduler/mod.rs b/crates/koharu-pipelin
 +            }
          }
      }
-@@ -300,44 +305,82 @@ impl Scheduler {
+@@ -301,44 +306,82 @@ impl Scheduler {
      }
  
 -    fn admit(&mut self) {
@@ -356,7 +356,7 @@ diff --git a/packages/koharu/components/app/StartupView.tsx b/packages/koharu/co
 diff --git a/packages/koharu/components/app/TitleBar.tsx b/packages/koharu/components/app/TitleBar.tsx
 --- a/packages/koharu/components/app/TitleBar.tsx
 +++ b/packages/koharu/components/app/TitleBar.tsx
-@@ -425,6 +425,6 @@ export function TitleBar() {
+@@ -430,6 +430,6 @@ export function TitleBar() {
                )}
              </span>
            ) : (
